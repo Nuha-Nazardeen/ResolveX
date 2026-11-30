@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_DB: resolvex, POSTGRES_USER: resolvex, POSTGRES_PASSWORD: resolvex}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  backend:
+    build: ./backend
+    environment: {DB_URL: "jdbc:postgresql://db:5432/resolvex", JWT_SECRET: "change-me-to-a-long-random-secret-value"}
+    ports: ["8080:8080"]
+    depends_on: [db]
+volumes:
+  pgdata:

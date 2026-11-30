@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/resolvex}
+    username: ${DB_USER:resolvex}
+    password: ${DB_PASSWORD:resolvex}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-at-least-32-bytes-long}
+    ttl-minutes: 480
